@@ -61,6 +61,11 @@ jobs:
         run: |
           pnpm build:all
 
+      - name: Native C API tests
+        working-directory: ${{ github.workspace }}
+        run: |
+          pnpm native:test:native-tests
+
       - name: Typecheck pglite
         working-directory: ${{ github.workspace }}/packages/pglite
         run: pnpm typecheck

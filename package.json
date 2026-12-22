@@ -12,11 +12,15 @@
     "ci:publish": "pnpm changeset publish",
     "ts:build": "pnpm -r --filter \"./packages/**\" build",
     "ts:build:debug": "DEBUG=true pnpm ts:build",
+    "native:build": "cd postgres-pglite && INSTALL_FOLDER=$(pwd)/dist ./build-libpglite.sh",
+    "native:test:example": "cd postgres-pglite/native-example && make test_minimal",
+    "native:test:native-tests": "cd postgres-pglite/native-tests && make test",
+    "native:test": "pnpm native:build && pnpm native:test:example && pnpm native:test:native-tests",
     "wasm:copy-pgdump": "mkdir -p ./packages/pglite-tools/release && cp ./postgres-pglite/dist/bin/pg_dump.* ./packages/pglite-tools/release",
     "wasm:copy-pglite": "mkdir -p ./packages/pglite/release/ && cp ./postgres-pglite/dist/bin/pglite.* ./packages/pglite/release/ && cp ./postgres-pglite/dist/extensions/*.tar.gz ./packages/pglite/release/",
     "wasm:build": "cd postgres-pglite && ./build-with-docker.sh && cd .. && pnpm wasm:copy-pglite && pnpm wasm:copy-pgdump",
     "wasm:build:debug": "DEBUG=true pnpm wasm:build",
-    "build:all": "pnpm wasm:build && pnpm ts:build",
+    "build:all": "pnpm native:build && pnpm wasm:build && pnpm ts:build",
     "build:all:debug": "DEBUG=true pnpm build:all"
   },
   "devDependencies": {

@@ -49,6 +49,22 @@ Unlike previous "Postgres in the browser" projects, PGlite does not use a Linux 
 
 For full documentation and user guides see [pglite.dev](https://pglite.dev).
 
+## 本仓库新增：pglite-native（libpglite.so）
+
+本仓库在上游 PGlite（WASM + TypeScript）之外，额外包含一套 native（Linux）版本的嵌入层实现，用于产出 `libpglite.so`。
+
+- Primary workspace: `postgres-pglite/pglite-native/`
+- Output artifact: `postgres-pglite/dist/lib/pglite.so`
+- Goal: sqlite-like embedding (single process, single user/session semantics)
+- Known issues / fix list: `postgres-pglite/pglite-native/FIXES.md`
+
+Build and run the native examples:
+
+```bash
+pnpm native:build
+pnpm native:test
+```
+
 ## Browser
 
 It can be installed and imported using your usual package manager:
@@ -143,8 +159,9 @@ pnpm install
 
 To build everything, we have the convenient `pnpm build:all` command in the root of the repository. This command will:
 
-1. Use Docker to build the Postgres WASM module. The artifacts produced by this step are then copied to `/packages/pglite/release`.
-2. Build the PGlite client library and other TypeScript packages.
+1. Build the native `libpglite.so` artifacts.
+2. Use Docker to build the Postgres WASM module. The artifacts produced by this step are then copied to `/packages/pglite/release`.
+3. Build the PGlite client library and other TypeScript packages.
 
 To _only_ build the Postgres WASM module (i.e. point 1 above), run
 
